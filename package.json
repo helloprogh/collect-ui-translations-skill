@@ -1,0 +1,29 @@
+{
+  "name": "collect-ui-translations-skill",
+  "version": "8.1.7",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "analyze-i18n": "node scripts/cli.mjs analyze-i18n",
+    "analyze-page": "node scripts/cli.mjs analyze-page",
+    "index-project": "node scripts/cli.mjs index-project",
+    "collect-keys": "node scripts/cli.mjs collect-keys",
+    "process-next": "node scripts/cli.mjs process-next",
+    "process-all": "node scripts/cli.mjs process-all",
+    "discover-paths": "node scripts/cli.mjs discover-paths",
+    "validate-plan": "node scripts/cli.mjs validate-plan",
+    "execute-plan": "node scripts/cli.mjs execute-plan",
+    "build-task": "node scripts/cli.mjs build-task",
+    "create-task": "node scripts/cli.mjs create-task",
+    "import-task": "node scripts/cli.mjs import-task",
+    "test": "node scripts/self-test.mjs"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "playwright": "^1.55.0",
+    "yaml": "^2.8.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

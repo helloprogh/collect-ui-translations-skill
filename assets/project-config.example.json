@@ -1,0 +1,79 @@
+{
+  "projectName": "my-vue-app",
+  "projectRoot": "D:/projects/my-vue-app",
+  "outputRoot": ".ui-translation",
+  "tempDir": ".ui-translation/.tmp",
+  "baseUrl": "http://127.0.0.1:5173",
+  "chineseLocale": "src/locales/zh-CN.json",
+  "localeSources": [
+    {"file": "src/locales/common/zh-CN.json", "prefix": "common"},
+    {"file": "src/locales/datasource/zh-CN.json", "prefix": "datasource"}
+  ],
+  "englishLocaleSources": [
+    {"file": "src/locales/common/en-US.json", "prefix": "common"},
+    {"file": "src/locales/datasource/en-US.json", "prefix": "datasource"}
+  ],
+  "sourceGlobs": ["src/**/*.vue", "src/**/*.ts", "src/**/*.js", "src/**/*.tsx", "src/**/*.jsx"],
+  "routerGlobs": ["src/router/**/*.ts", "src/router/**/*.js", "src/router/**/*.tsx", "src/router/**/*.jsx"],
+  "entryGlobs": ["src/main.ts", "src/App.vue", "src/router/**/*.ts"],
+  "productionExcludeGlobs": ["**/*.test.*", "**/*.spec.*", "**/*.stories.*", "**/__tests__/**", "**/__mocks__/**", "**/fixtures/**", "**/mocks/**", "**/examples/**"],
+  "mockGlobs": ["src/**/__mocks__/**/*.json", "src/**/*.mock.json", "src/mocks/**/*.json", "src/fixtures/**/*.json"],
+  "discovery": {
+    "networkPolicy": "mocked-api-only",
+    "maxDepth": 3,
+    "maxStatesPerRoute": 50,
+    "maxActionsPerState": 20,
+    "settleMs": 300,
+    "defaultRouteParam": "__i18n__",
+    "routeParams": {},
+    "routes": []
+  },
+  "taskOutputDir": "tasks",
+  "screenshotDir": "screenshots",
+  "workDir": "work",
+  "browser": {
+    "channel": "chrome",
+    "executablePath": null,
+    "headless": true,
+    "viewport": {"width": 1440, "height": 900},
+    "storageState": null,
+    "timeoutMs": 15000,
+    "ignoreHTTPSErrors": false,
+    "localeSetup": {
+      "method": "cookie",
+      "key": "x-gde-locale",
+      "value": "zh_CN",
+      "options": {"path": "/", "sameSite": "Lax"},
+      "sourceEvidence": [
+        {"file": "src/i18n/index.ts", "line": 18, "expression": "getCookie('x-gde-locale')"}
+      ]
+    }
+  },
+  "pageEntries": {
+    "数据源创建": {
+      "route": "/datasource/create",
+      "component": "src/views/datasource/Create.vue",
+      "mocks": [
+        {
+          "id": "datasource-list",
+          "url": "**/api/datasources",
+          "method": "GET",
+          "status": 200,
+          "body": {"items": [], "total": 0},
+          "purpose": "显示数据源创建界面的空列表状态"
+        }
+      ],
+      "localeVerification": {"text": "数据源创建"},
+      "actions": [
+        {"type": "click", "selector": "button[data-testid='open-editor']"},
+        {"type": "waitFor", "selector": "[role='dialog']"}
+      ]
+    }
+  },
+  "keyOverrides": {
+    "common.actions.save": {
+      "selector": "button[data-testid='save']",
+      "occurrence": 0
+    }
+  }
+}
